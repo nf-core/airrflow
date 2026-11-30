@@ -176,7 +176,7 @@ subject_alpha_gradient <- function(df) {
     dplyr::distinct(subject_id, sample_id, colour_label) %>%
     dplyr::arrange(subject_id, sample_id)
 
-  subjects <- unique(subject_samples$subject_id)
+  subjects <- unique(as.character(subject_samples$subject_id))
   base_hues <- scales::hue_pal()(length(subjects))
   names(base_hues) <- subjects
 

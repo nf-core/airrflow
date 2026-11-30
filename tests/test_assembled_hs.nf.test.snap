@@ -11,7 +11,7 @@
                 "AIRRFLOW_REPORT": {
                     "DT": "0.34.0",
                     "R": "4.6.2",
-                    "alakazam": "1.5.0.999",
+                    "alakazam": "1.6.0",
                     "dplyr": "1.2.1",
                     "knitr": "1.52",
                     "scales": "1.4.0",
@@ -39,7 +39,7 @@
                 },
                 "CLONAL_ASSIGNMENT": {
                     "enchantr": "0.1.26.999",
-                    "scoper": "1.6.0"
+                    "scoper": "1.6.0.999"
                 },
                 "COLLAPSE_DUPLICATES": {
                     "enchantr": "0.1.26.999"
@@ -51,14 +51,14 @@
                 "FILTER_JUNCTION_MOD3": {
                     "R": "4.6.2",
                     "airr": "2.0.0",
-                    "alakazam": "1.5.0.999",
+                    "alakazam": "1.6.0",
                     "optparse": "1.8.2"
                 },
                 "FILTER_QUALITY": {
                     "DT": "0.34.0",
                     "R": "4.6.2",
                     "airr": "2.0.0",
-                    "alakazam": "1.5.0.999",
+                    "alakazam": "1.6.0",
                     "dplyr": "1.2.1",
                     "optparse": "1.8.2",
                     "stringi": "1.8.9"
@@ -364,7 +364,7 @@
             ],
             "Table_sequences_assembled.tsv:md5,0053f605acaef6440d0a17593ce2048f"
         ],
-        "timestamp": "2026-11-18T10:17:29.259983222",
+        "timestamp": "2026-11-30T11:08:12.054232404",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.4"

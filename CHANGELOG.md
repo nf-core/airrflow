@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - [#507](https://github.com/nf-core/airrflow/issues/507) Fixed the issue that parameters for fastp were not passed correctly since 5.1.0 release.
 - [#522](https://github.com/nf-core/airrflow/pull/522) Add closures in modules.config.
 - [#514](https://github.com/nf-core/airrflow/issues/514) Fixed an issue where with multiple input pairs of fastqs corresponding to the same sample, TRUST4 only processed the first fastq pair.
+- [#533](https://github.com/nf-core/airrflow/pull/533) Reduced memory usage in the collapse_duplicates step of bulk data quality control.
+- [#533](https://github.com/nf-core/airrflow/pull/533) Updated single-cell tutorial.
+- [#533](https://github.com/nf-core/airrflow/pull/533) Fix a bug in airrflow report when subject_id is numeric.
 
 ### `Dependencies`
 
@@ -25,10 +28,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 | ---------- | ----------- | ----------- |
 | enchantr   | 0.1.25      | 0.1.26.999  |
 | airr       | 1.6.1       | 2.0.0       |
-| alakazam   | 1.4.3       | 1.5.0       |
+| alakazam   | 1.4.3       | 1.6.0       |
 | tigger     | 1.1.3       | 1.2.0       |
 | changeo    | 1.3.4       | 1.3.5       |
-| scoper     | 1.5.0       | 1.6.0       |
+| scoper     | 1.5.0       | 1.6.0.999   |
 | dowser     | 2.4.1       | 2.5.2       |
 
 ### `Deprecations and changes`
