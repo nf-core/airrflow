@@ -11,7 +11,7 @@
                 "AIRRFLOW_REPORT": {
                     "DT": "0.34.0",
                     "R": "4.6.2",
-                    "alakazam": "1.5.0.999",
+                    "alakazam": "1.6.0",
                     "dplyr": "1.2.1",
                     "knitr": "1.52",
                     "scales": "1.4.0",
@@ -67,14 +67,14 @@
                 "FILTER_JUNCTION_MOD3": {
                     "R": "4.6.2",
                     "airr": "2.0.0",
-                    "alakazam": "1.5.0.999",
+                    "alakazam": "1.6.0",
                     "optparse": "1.8.2"
                 },
                 "FILTER_QUALITY": {
                     "DT": "0.34.0",
                     "R": "4.6.2",
                     "airr": "2.0.0",
-                    "alakazam": "1.5.0.999",
+                    "alakazam": "1.6.0",
                     "dplyr": "1.2.1",
                     "optparse": "1.8.2",
                     "stringi": "1.8.9"
@@ -213,7 +213,7 @@
             ],
             "Table_sequences_assembled.tsv:md5,92960ccb0a58e63be4797400537e822c"
         ],
-        "timestamp": "2026-11-18T11:32:03.370398456",
+        "timestamp": "2026-11-30T11:18:46.204427628",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.4"
