@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Written by Gisela Gabernet and released under the MIT license (2020).
+# Written by Gisela Gabernet, Ayelet Peres and released under the MIT license (2020).
 # Reworked to fetch and build with immvoke instead of the fetch/ref2igblast
 # shell scripts. immvoke's source names match the database types (imgt,
 # airrc-imgt), so the type is passed through directly.
