@@ -45,23 +45,23 @@ export NXF_SINGULARITY_CACHEDIR="/workspaces/airrflow/singularity_cache"
 Then run nf-core/airrflow with the test data:
 
 ```bash
-nextflow run nf-core/airrflow -r 5.1.2 -profile test,singularity --outdir test_results
+nextflow run nf-core/airrflow -r 5.1.2 -profile test_10x_sc,singularity --outdir test_results
 ```
 
 > [!NOTE]
 > The '-r' flag in the command specifies which nf-core/airrflow release to run. We recommend always [checking and using the latest release] (https://nf-co.re/airrflow/releases_stats/).
 
 > [!NOTE]
-> Because Codespaces provides limited CPU and RAM resources, the test run may take 20-25 minutes. The process will be faster on systems with greater CPU and RAM capacity.
+> Because Codespaces provides limited CPU and RAM resources, the test run may take 10-15 minutes. The process will be faster on systems with greater CPU and RAM capacity.
 
 If the tests run through correctly, you should see this output in your command line:
 
 ```bash
 -[nf-core/airrflow] Pipeline completed successfully-
-Completed at: 25-Nov-2025 21:07:46
-Duration    : 23m 56s
-CPU hours   : 1.1
-Succeeded   : 221
+Completed at: 30-Nov-2026 18:25:14
+Duration    : 12m 48s
+CPU hours   : 0.2
+Succeeded   : 21
 ```
 
 ## Supported input formats
@@ -116,6 +116,7 @@ nextflow run nf-core/airrflow -r 5.1.2 \
 -profile docker \
 --mode assembled \
 --input assembled_samplesheet.tsv \
+--lineage_trees \
 --outdir sc_from_assembled_results  \
 -c resource.config \
 -resume
@@ -144,10 +145,10 @@ We have also uploaded the tutorial [results on Zenodo](https://zenodo.org/record
 After launching the pipeline the following will be printed to the console output, followed by some the default parameters used by the pipeline and execution log of airrflow processes:
 
 ```bash
- N E X T F L O W   ~  version 24.10.5
+ N E X T F L O W   ~  version 26.10.7
 
 WARN: It appears you have never run this project before -- Option `-resume` is ignored
-Launching `https://github.com/nf-core/airrflow` [boring_heyrovsky] DSL2 - revision: d91dd840f4 [5.1.0]
+Launching `https://github.com/nf-core/airrflow` [boring_heyrovsky] DSL2 - revision: d91dd840f4 [5.1.2]
 
 
 ------------------------------------------------------
@@ -156,7 +157,7 @@ Launching `https://github.com/nf-core/airrflow` [boring_heyrovsky] DSL2 - revisi
   |\ | |__  __ /  ` /  \ |__) |__         }  {
   | \| |       \__, \__/ |  \ |___     \`-._,-`-,
                                         `._,._,'
-  nf-core/airrflow 5.1.0
+  nf-core/airrflow 5.1.2
 ------------------------------------------------------
 
 ```
@@ -165,10 +166,10 @@ Once the pipeline has finished successfully, the following message will appear:
 
 ```bash
 -[nf-core/airrflow] Pipeline completed successfully-
-Completed at: 17-Nov-2025 19:20:17
-Duration    : 7m 10s
-CPU hours   : 0.3
-Succeeded   : 44
+Completed at: 30-Nov-2026 18:41:08
+Duration    : 9m 31s
+CPU hours   : 0.5
+Succeeded   : 47
 ```
 
 ## Starting from raw reads in fastq format
