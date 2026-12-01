@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### `Added`
 
 - [#516](https://github.com/nf-core/airrflow/pull/516) Build the IgBLAST database from `--reference_fasta` when `--reference_igblast` is not given.
-- [#516](https://github.com/nf-core/airrflow/pull/516) The IgBLAST `.ndm` and `.aux` auxiliary files and `internal_data` V database are regenerated from the germline reference with `receptor_utils` whenever it is fetched or supplied with `--reference_fasta`/`--reference_igblast`, replacing the ones shipped with IgBLAST.
+- [#516](https://github.com/nf-core/airrflow/pull/516) The IgBLAST `.ndm` and `.aux` auxiliary files and `internal_data` V database are regenerated from the germline reference with `receptor_utils` for every reference, including the cached bundle, replacing the ones shipped with IgBLAST.
 - [#502](https://github.com/nf-core/airrflow/pull/502) Added subjectID tab to number of sequences plots.
 - [#497](https://github.com/nf-core/airrflow/pull/497) Added a scrollable table containing the metadata from the sample sheet to the airrflow report.
 - [#492](https://github.com/nf-core/airrflow/pull/492) Add sequencing depth plot.

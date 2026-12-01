@@ -134,7 +134,6 @@ workflow AIRRFLOW {
         buildconsensus_maxerror
         buildconsensus_maxgap
         primer_consensus
-        generate_igblast_aux
 
     main:
 
@@ -146,8 +145,7 @@ workflow AIRRFLOW {
         DATABASES(
             fetch_germlines,
             reference_igblast,
-            reference_fasta,
-            generate_igblast_aux
+            reference_fasta
         )
 
         if ( mode == "fastq" ) {

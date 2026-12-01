@@ -10,7 +10,6 @@ workflow DATABASES {
     fetch_germlines
     reference_igblast
     reference_fasta
-    generate_igblast_aux
 
     main:
 
@@ -58,13 +57,9 @@ workflow DATABASES {
     // Replace the stock NCBI .ndm / .aux files with ones derived from the
     // germline reference actually in use. The boundaries and reading frames they
     // encode are germline-set specific, so the shipped files mis-annotate a
-    // custom reference.
-    // A database built from the FASTA has no internal_data/ or optional_file/, so
-    // the aux files are always generated for it.
-    if (generate_igblast_aux || build_igblast) {
-        MAKE_IGBLAST_AUX(ch_igblast, ch_reference_fasta)
-        ch_igblast = MAKE_IGBLAST_AUX.out.igblast
-    }
+    // custom reference. Even the cached bundle's shipped files don't match it.
+    MAKE_IGBLAST_AUX(ch_igblast, ch_reference_fasta)
+    ch_igblast = MAKE_IGBLAST_AUX.out.igblast
 
     emit:
     reference_fasta = ch_reference_fasta

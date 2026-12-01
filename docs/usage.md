@@ -604,9 +604,8 @@ being explicit about which one a run used. There are three ways to supply it.
 | Fetch at runtime                  | `--fetch_germlines imgt` or `airrc-imgt`             |
 | Your own custom reference         | `--reference_fasta` (`--reference_igblast` optional) |
 
-For the last two options, the IgBLAST `.ndm`/`.aux` files and the `internal_data` V
-database are rebuilt from the germline reference in use; the cached bundle keeps the
-files built with it. See [Germline reference auxiliary files](#germline-reference-auxiliary-files).
+For every option, the IgBLAST `.ndm`/`.aux` files and the `internal_data` V
+database are rebuilt from the germline reference in use. See [Germline reference auxiliary files](#germline-reference-auxiliary-files).
 
 ### The cached reference bundle (default)
 
@@ -677,16 +676,14 @@ IgBLAST needs three germline-specific assets per species alongside the BLAST dat
 
 All three are derived from a particular germline set: the `.ndm` and `.aux` files encode coordinates, and the `_V` database holds the alleles themselves. The copies NCBI ships with IgBLAST were derived from NCBI's own reference, so using them with a custom germline reference (for example one supplied with `--reference_fasta`) can mis-annotate the region boundaries and the J reading frames, or leave V hits without a chain type.
 
-Whenever the germline reference is not the cached bundle (`--fetch_germlines`, `--reference_fasta` or `--reference_igblast`), all three are rebuilt from the germline reference actually in use before the annotation steps run. The reference is read per chain from the IMGT-gapped V and J FASTAs under `<reference>/<species>/vdj/`, one `.ndm` per V chain and one `.aux` per J chain, which are then merged into the single per-species file IgBLAST expects. The regenerated files replace the shipped ones inside the IgBLAST database directory; nothing else in that directory is touched, and other species keep their shipped files.
+For every germline reference, including the cached bundle, all three are rebuilt from the germline reference actually in use before the annotation steps run. The reference is read per chain from the IMGT-gapped V and J FASTAs under `<reference>/<species>/vdj/`, one `.ndm` per V chain and one `.aux` per J chain, which are then merged into the single per-species file IgBLAST expects. The regenerated files replace the shipped ones inside the IgBLAST database directory; nothing else in that directory is touched, and other species keep their shipped files.
 
 :::warning
 The chain-type database is the one that fails silently. If a V allele is not in it,
 IgBLAST reports the V call with the chain type unset and then skips the D and J search
 entirely, so every record is dropped downstream with no error naming the cause. This is
-why the files are always rebuilt for a reference other than the cached bundle.
+why the files are always rebuilt.
 :::
-
-The cached bundle (neither `--reference_fasta` nor `--reference_igblast` given, and `--fetch_germlines none`) keeps the files built with it, as they match its germline set.
 
 :::note
 The files are generated with the [receptor_utils](https://pypi.org/project/receptor_utils/) package (`make_igblast_ndm` and `annotate_j`). `receptor_utils` is pip-only and is not in the default nf-core/airrflow image or on bioconda, and rebuilding the chain-type database additionally needs `makeblastdb`, so the `MAKE_IGBLAST_AUX` process runs in its own container carrying both. With `-profile conda`, it uses a conda environment that installs `receptor_utils` from PyPI.

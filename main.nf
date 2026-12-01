@@ -249,9 +249,6 @@ workflow NFCORE_AIRRFLOW {
     def reference_cache   = params.pipelines_testdata_base_path + 'database-cache/'
     def reference_fasta   = params.reference_fasta ?: reference_cache + 'imgtdb_base.zip'
     def reference_igblast = params.reference_igblast ?: (params.reference_fasta ? null : reference_cache + 'igblast_base.zip')
-    // The IgBLAST .ndm/.aux files and internal_data V database are rebuilt from the
-    // germline reference unless the cached bundle is used, whose shipped files match it.
-    def generate_igblast_aux = params.fetch_germlines != 'none' || params.reference_fasta || params.reference_igblast
 
     //
     // WORKFLOW: Run pipeline
@@ -337,8 +334,7 @@ workflow NFCORE_AIRRFLOW {
         params.filterseq_q,
         params.buildconsensus_maxerror,
         params.buildconsensus_maxgap,
-        params.primer_consensus,
-        generate_igblast_aux
+        params.primer_consensus
     )
     emit:
     multiqc_report = AIRRFLOW.out.multiqc_report // channel: /path/to/multiqc_report.html
