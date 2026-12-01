@@ -18,6 +18,7 @@ process PRESTO_REMOVECONTAMINANTS {
     path("*_fail.fastq"), emit: failed_reads, optional: true
     path "*_command_log.txt", emit: logs
     path "*.png", emit: plots
+    path "*.csv", emit: csv_files
     path "*.log", emit: logfiles
     tuple val("${task.process}"), val('presto'), eval('RemoveContaminants.py --version | grep -o "[0-9][0-9.]*" | head -n 1'), emit: versions_presto, topic: versions
 
