@@ -11,7 +11,7 @@
                 "AIRRFLOW_REPORT": {
                     "DT": "0.34.0",
                     "R": "4.6.2",
-                    "alakazam": "1.5.0.999",
+                    "alakazam": "1.6.0",
                     "dplyr": "1.2.1",
                     "knitr": "1.52",
                     "scales": "1.4.0",
@@ -35,7 +35,7 @@
                 },
                 "CLONAL_ASSIGNMENT": {
                     "enchantr": "0.1.26.999",
-                    "scoper": "1.6.0"
+                    "scoper": "1.6.0.999"
                 },
                 "DOWSER_LINEAGES": {
                     "dowser": "2.5.2",
@@ -44,14 +44,14 @@
                 "FILTER_JUNCTION_MOD3": {
                     "R": "4.6.2",
                     "airr": "2.0.0",
-                    "alakazam": "1.5.0.999",
+                    "alakazam": "1.6.0",
                     "optparse": "1.8.2"
                 },
                 "FILTER_QUALITY": {
                     "DT": "0.34.0",
                     "R": "4.6.2",
                     "airr": "2.0.0",
-                    "alakazam": "1.5.0.999",
+                    "alakazam": "1.6.0",
                     "dplyr": "1.2.1",
                     "optparse": "1.8.2",
                     "stringi": "1.8.9"
