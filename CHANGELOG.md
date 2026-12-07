@@ -3,7 +3,7 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-## 5.2.0dev
+## 5.2.0 - Obliviate
 
 ### `Added`
 
@@ -28,12 +28,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 | Dependency | Old version | New version |
 | ---------- | ----------- | ----------- |
-| enchantr   | 0.1.25      | 0.1.26.999  |
+| enchantr   | 0.1.25      | 0.1.26      |
 | airr       | 1.6.1       | 2.0.0       |
 | alakazam   | 1.4.3       | 1.6.0       |
 | tigger     | 1.1.3       | 1.2.0       |
 | changeo    | 1.3.4       | 1.3.5       |
-| scoper     | 1.5.0       | 1.6.0.999   |
+| scoper     | 1.5.0       | 1.7.0       |
 | dowser     | 2.4.1       | 2.5.2       |
 | immvoke    |             | 0.1.0       |
 

@@ -13,7 +13,7 @@ process REPERTOIRE_ANALYSIS {
     label 'immcantation'
     label 'immcantation_container'
 
-    container "docker.io/immcantation/airrflow:5.2.0dev"
+    container "docker.io/immcantation/airrflow:5.2.0"
 
     input:
     tuple val(meta), path(tabs) // meta, compressed sequence tsv in AIRR format
