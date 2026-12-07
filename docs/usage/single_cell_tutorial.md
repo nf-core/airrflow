@@ -225,7 +225,7 @@ bash airrflow_sc_from_fastq.sh
 After launching the pipeline the following will be printed to the console output, followed by some the default parameters used by the pipeline and execution log of airrflow processes:
 
 ```bash
- N E X T F L O W   ~  version 24.10.5
+ N E X T F L O W   ~  version 26.10.7
 
 Launching `https://github.com/nf-core/airrflow` [gloomy_monod] DSL2 - revision: d91dd840f4 [5.2.0]
 
