@@ -6,7 +6,7 @@
                 "ADD_META_TO_TAB": {
                     "R": "4.6.2",
                     "dplyr": "1.2.1",
-                    "optparse": "1.8.2"
+                    "optparse": "1.9.1"
                 },
                 "AIRRFLOW_REPORT": {
                     "DT": "0.34.0",
@@ -30,11 +30,11 @@
                     "changeo": "1.3.5"
                 },
                 "CLONAL_ASSIGNMENT": {
-                    "enchantr": "0.1.26.999",
-                    "scoper": "1.6.0.999"
+                    "enchantr": "0.1.26",
+                    "scoper": "1.7.0"
                 },
                 "COLLAPSE_DUPLICATES": {
-                    "enchantr": "0.1.26.999"
+                    "enchantr": "0.1.26"
                 },
                 "FASTQC_POSTASSEMBLY_UMI": {
                     "fastqc": "0.12.1"
@@ -43,7 +43,7 @@
                     "R": "4.6.2",
                     "airr": "2.0.0",
                     "alakazam": "1.6.0",
-                    "optparse": "1.8.2"
+                    "optparse": "1.9.1"
                 },
                 "FILTER_QUALITY": {
                     "DT": "0.34.0",
@@ -51,11 +51,11 @@
                     "airr": "2.0.0",
                     "alakazam": "1.6.0",
                     "dplyr": "1.2.1",
-                    "optparse": "1.8.2",
+                    "optparse": "1.9.1",
                     "stringi": "1.8.9"
                 },
                 "FIND_CLONAL_THRESHOLD": {
-                    "enchantr": "0.1.26.999"
+                    "enchantr": "0.1.26"
                 },
                 "GET_READS_PER_UMI": {
                     "pandas": "1.1.5",
@@ -122,10 +122,10 @@
                     "presto": "0.7.8"
                 },
                 "REPERTOIRE_ANALYSIS": {
-                    "enchantr": "0.1.26.999"
+                    "enchantr": "0.1.26"
                 },
                 "REPORT_FILE_SIZE": {
-                    "enchantr": "0.1.26.999"
+                    "enchantr": "0.1.26"
                 },
                 "SAMPLESHEET_CHECK": {
                     "pandas": "1.1.5",
@@ -141,7 +141,7 @@
                     "bash": "5.0.3"
                 },
                 "Workflow": {
-                    "nf-core/airrflow": "v5.1.2"
+                    "nf-core/airrflow": "v5.2.0"
                 }
             },
             [
@@ -890,10 +890,10 @@
             "Table_sequences_assembled.tsv:md5,7330606135fab6f1bc7c33de4e455512",
             "Table_sequences_assembly.tsv:md5,e3aff104a5f5855b5fa0ef449a56dcce"
         ],
-        "timestamp": "2026-11-19T13:37:55.834797228",
+        "timestamp": "2026-12-07T11:49:02.956205922",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.4"
         }
     }
 }

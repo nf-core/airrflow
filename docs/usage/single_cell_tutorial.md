@@ -32,7 +32,7 @@ When running this tutorial on your local machine, you'll first have to set up Ne
 Once you have set up Nextflow and container (Docker or Singularity) for your local machine or Codespaces environment, test nf-core/airrflow with the built-in test data.
 
 ```bash
-nextflow run nf-core/airrflow -r 5.1.2 -profile test,docker --outdir test_results
+nextflow run nf-core/airrflow -r 5.2.0 -profile test_10x_sc,docker --outdir test_results
 ```
 
 Change the `docker` profile to `singularity` if you use Codespaces since Docker currently cannot be used in Codespaces. You can first set up a Singularity cache directory which will allow the reuse of Singularity container across all runs:
@@ -45,7 +45,7 @@ export NXF_SINGULARITY_CACHEDIR="/workspaces/airrflow/singularity_cache"
 Then run nf-core/airrflow with the test data:
 
 ```bash
-nextflow run nf-core/airrflow -r 5.1.2 -profile test_10x_sc,singularity --outdir test_results
+nextflow run nf-core/airrflow -r 5.2.0 -profile test_10x_sc,singularity --outdir test_results
 ```
 
 > [!NOTE]
@@ -58,7 +58,7 @@ If the tests run through correctly, you should see this output in your command l
 
 ```bash
 -[nf-core/airrflow] Pipeline completed successfully-
-Completed at: 30-Nov-2026 18:25:14
+Completed at: 7-Dec-2026 18:25:14
 Duration    : 12m 48s
 CPU hours   : 0.2
 Succeeded   : 21
@@ -109,13 +109,14 @@ We prepared the [samplesheet](https://github.com/nf-core/airrflow/blob/dev/docs/
 
 ### Running airrflow
 
-With all the files ready, you can start the pipeline with the following command if you run it locally.
+With all the files ready, you can start the pipeline with the following command if you run it locally. By default, a cached [IMGT reference](https://www.imgt.org/genedb/) is used for the analysis. In this example, we demonstrate how to use the [AIRR-C germline reference](https://ogrdb.airr-community.org/) instead by specifying `--fetch_germlines airrc-imgt`.
 
 ```bash
-nextflow run nf-core/airrflow -r 5.1.2 \
+nextflow run nf-core/airrflow -r 5.2.0 \
 -profile docker \
 --mode assembled \
 --input assembled_samplesheet.tsv \
+--fetch_germlines airrc-imgt \
 --lineage_trees \
 --outdir sc_from_assembled_results  \
 -c resource.config \
@@ -148,7 +149,7 @@ After launching the pipeline the following will be printed to the console output
  N E X T F L O W   ~  version 26.10.7
 
 WARN: It appears you have never run this project before -- Option `-resume` is ignored
-Launching `https://github.com/nf-core/airrflow` [boring_heyrovsky] DSL2 - revision: d91dd840f4 [5.1.2]
+Launching `https://github.com/nf-core/airrflow` [boring_heyrovsky] DSL2 - revision: d91dd840f4 [5.2.0]
 
 
 ------------------------------------------------------
@@ -157,7 +158,7 @@ Launching `https://github.com/nf-core/airrflow` [boring_heyrovsky] DSL2 - revisi
   |\ | |__  __ /  ` /  \ |__) |__         }  {
   | \| |       \__, \__/ |  \ |___     \`-._,-`-,
                                         `._,._,'
-  nf-core/airrflow 5.1.2
+  nf-core/airrflow 5.2.0
 ------------------------------------------------------
 
 ```
@@ -166,7 +167,7 @@ Once the pipeline has finished successfully, the following message will appear:
 
 ```bash
 -[nf-core/airrflow] Pipeline completed successfully-
-Completed at: 30-Nov-2026 18:41:08
+Completed at: 7-Dec-2026 18:41:08
 Duration    : 9m 31s
 CPU hours   : 0.5
 Succeeded   : 47
@@ -197,7 +198,7 @@ Pre-built 10x genomics V(D)J references can be accessed at the [10x Genomics web
 To run the pipeline locally, use the following command to launch nf-core/airrflow for the dataset in this tutorial:
 
 ```bash
-nextflow run nf-core/airrflow -r 5.1.2 \
+nextflow run nf-core/airrflow -r 5.2.0 \
 -profile docker \
 --mode fastq \
 --input 10x_sc_raw.tsv \
@@ -224,9 +225,9 @@ bash airrflow_sc_from_fastq.sh
 After launching the pipeline the following will be printed to the console output, followed by some the default parameters used by the pipeline and execution log of airrflow processes:
 
 ```bash
- N E X T F L O W   ~  version 24.10.5
+ N E X T F L O W   ~  version 26.10.7
 
-Launching `https://github.com/nf-core/airrflow` [gloomy_monod] DSL2 - revision: d91dd840f4 [5.1.0]
+Launching `https://github.com/nf-core/airrflow` [gloomy_monod] DSL2 - revision: d91dd840f4 [5.2.0]
 
 
 ------------------------------------------------------
@@ -235,7 +236,7 @@ Launching `https://github.com/nf-core/airrflow` [gloomy_monod] DSL2 - revision: 
   |\ | |__  __ /  ` /  \ |__) |__         }  {
   | \| |       \__, \__/ |  \ |___     \`-._,-`-,
                                         `._,._,'
-  nf-core/airrflow 5.1.0
+  nf-core/airrflow 5.2.0
 ------------------------------------------------------
 ```
 
@@ -243,7 +244,7 @@ Once the pipeline has finished successfully, the following message will appear:
 
 ```bash
 -[nf-core/airrflow] Pipeline completed successfully-
-Completed at: 11-Mar-2025 13:18:13
+Completed at: 7-Dec-2026 13:18:13
 Duration    : 2m 46s
 CPU hours   : 0.3 (0.1% cached)
 Succeeded   : 17

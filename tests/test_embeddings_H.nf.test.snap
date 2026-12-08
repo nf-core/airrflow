@@ -6,7 +6,7 @@
                 "ADD_META_TO_TAB": {
                     "R": "4.6.2",
                     "dplyr": "1.2.1",
-                    "optparse": "1.8.2"
+                    "optparse": "1.9.1"
                 },
                 "AIRRFLOW_REPORT": {
                     "DT": "0.34.0",
@@ -68,7 +68,7 @@
                     "R": "4.6.2",
                     "airr": "2.0.0",
                     "alakazam": "1.6.0",
-                    "optparse": "1.8.2"
+                    "optparse": "1.9.1"
                 },
                 "FILTER_QUALITY": {
                     "DT": "0.34.0",
@@ -76,21 +76,21 @@
                     "airr": "2.0.0",
                     "alakazam": "1.6.0",
                     "dplyr": "1.2.1",
-                    "optparse": "1.8.2",
+                    "optparse": "1.9.1",
                     "stringi": "1.8.9"
                 },
                 "MAKE_IGBLAST_AUX": {
                     "receptor_utils": "0.0.67"
                 },
                 "REPORT_FILE_SIZE": {
-                    "enchantr": "0.1.26.999"
+                    "enchantr": "0.1.26"
                 },
                 "SAMPLESHEET_CHECK_ASSEMBLED": {
                     "pandas": "1.1.5",
                     "python": " 3.9.1"
                 },
                 "SINGLE_CELL_QC": {
-                    "enchantr": "0.1.26.999"
+                    "enchantr": "0.1.26"
                 },
                 "UNZIP_IGBLAST": {
                     "unzip": "6.00"
@@ -102,10 +102,10 @@
                     "bash": "5.0.3"
                 },
                 "VALIDATE_INPUT": {
-                    "enchantr": "0.1.26.999"
+                    "enchantr": "0.1.26"
                 },
                 "Workflow": {
-                    "nf-core/airrflow": "v5.1.2"
+                    "nf-core/airrflow": "v5.2.0"
                 }
             },
             [
@@ -216,10 +216,10 @@
             ],
             "Table_sequences_assembled.tsv:md5,92960ccb0a58e63be4797400537e822c"
         ],
-        "timestamp": "2026-11-19T11:25:43.875644254",
+        "timestamp": "2026-12-07T11:06:49.445460424",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.4"
         }
     }
 }
