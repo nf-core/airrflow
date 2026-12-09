@@ -155,7 +155,7 @@ nextflow run nf-core/airrflow \
 A typical command to run the pipeline from **single cell raw fastq files** (10X genomics) is:
 
 ```bash
-nextflow run nf-core/airrflow -r dev \
+nextflow run nf-core/airrflow -r <release> \
 -profile <docker/singularity/podman/shifter/charliecloud/conda/institute> \
 --mode fastq \
 --input input_samplesheet.tsv \

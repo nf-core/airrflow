@@ -30,7 +30,7 @@ When running this tutorial on your local machine, you'll first have to set up Ne
 Once you have set up Nextflow and container (Docker or Singularity) for your local machine or Codespace environment, test nf-core/airrflow with the built-in test data.
 
 ```bash
-nextflow run nf-core/airrflow -r 5.1.2 -profile test,docker --outdir test_results
+nextflow run nf-core/airrflow -r 5.2.0 -profile test,docker --outdir test_results
 ```
 
 Change the `docker` profile to `singularity` if you use Codespaces since Docker currently cannot be used in Codespaces. You can first set up a Singularity cache directory which will allow the reuse of Singularity container across all runs:
@@ -43,7 +43,7 @@ export NXF_SINGULARITY_CACHEDIR="/workspaces/airrflow/singularity_cache"
 Then run nf-core/airrflow with the test data:
 
 ```bash
-nextflow run nf-core/airrflow -r 5.1.2 -profile test,singularity --outdir test_results
+nextflow run nf-core/airrflow -r 5.2.0 -profile test,singularity --outdir test_results
 ```
 
 > [!NOTE]
@@ -56,7 +56,7 @@ If the tests run through correctly, you should see this output in your command l
 
 ```bash
 -[nf-core/airrflow] Pipeline completed successfully-
-Completed at: 25-Nov-2025 21:07:46
+Completed at: 7-Dec-2026 21:07:46
 Duration    : 23m 56s
 CPU hours   : 1.1
 Succeeded   : 221
@@ -94,7 +94,7 @@ Bulk BCR and TCR targeted sequencing can be performed with a wide variety of pro
 You can provide a protocol profile with the `-profile` parameter, followed by other profiles, such as the container engine profile in a comma separated fashion. You will then usually only need to provide the input samplesheet, resource config file and output directory path. However, if you want to override any option or add additional parameters, you can provide them to the airrflow launching command as the parameters in the launch command will override the parameters in the profile.
 
 ```bash
-nextflow run nf-core/airrflow -r 5.1.2 \
+nextflow run nf-core/airrflow -r 5.2.0 \
 -profile <protocol-profile-name>,docker \
 --input samplesheet.tsv \
 -c resource.config \
@@ -114,7 +114,7 @@ The BCRseq dataset used in this tutorial was obtained with a multiplexed PCR pro
 To run the pipeline locally, use the following command to launch nf-core/airrflow for the dataset in this tutorial:
 
 ```bash
-nextflow run nf-core/airrflow -r 5.1.2 \
+nextflow run nf-core/airrflow -r 5.2.0 \
 -profile docker \
 --mode fastq \
 --input metadata_pcr_umi_airr_300.tsv \
@@ -157,10 +157,10 @@ bash airrflow_bulk_b_fastq_codespace.sh
 After launching the pipeline the following will be printed to the console output, followed by some the default parameters used by the pipeline and execution log of airrflow processes:
 
 ```bash
- N E X T F L O W   ~  version 24.10.5
+ N E X T F L O W   ~  version 26.10.7
 
 WARN: It appears you have never run this project before -- Option `-resume` is ignored
-Launching `https://github.com/nf-core/airrflow` [fabulous_cantor] DSL2 - revision: d91dd840f4 [5.1.2]
+Launching `https://github.com/nf-core/airrflow` [fabulous_cantor] DSL2 - revision: d91dd840f4 [5.2.0]
 
 
 ------------------------------------------------------
@@ -169,7 +169,7 @@ Launching `https://github.com/nf-core/airrflow` [fabulous_cantor] DSL2 - revisio
   |\ | |__  __ /  ` /  \ |__) |__         }  {
   | \| |       \__, \__/ |  \ |___     \`-._,-`-,
                                         `._,._,'
-  nf-core/airrflow 5.1.2
+  nf-core/airrflow 5.2.0
 ------------------------------------------------------
 ```
 
@@ -177,7 +177,7 @@ Once the pipeline has finished successfully, the following message will appear:
 
 ```bash
 -[nf-core/airrflow] Pipeline completed successfully-
-Completed at: 11-Mar-2025 15:01:11
+Completed at: 7-Dec-2026 15:01:11
 Duration    : 23m 46s
 CPU hours   : 5.9
 Succeeded   : 271
@@ -221,13 +221,11 @@ The analysis steps and their corresponding folders, where the results are stored
 5. Clonal analysis
    - Results of the clonal threshold determination using `SHazaM` should be inspected in the html report under the 'clonal_analysis/find_threshold' folder. If the automatic threshold is unsatisfactory, you can set the threshold manually and re-run the pipeline.
      (Tip: use -resume whenever running the Nextflow pipeline to avoid duplicating previous work).
-   - Clonal inference is performed with `SCOPer`. Clonal inference results as well as clonal abundance and diversity plots can be inspected in the html report in the folder 'clonal_analysis/clonal_assignment'. For BCR sequencing data, mutation frequency is also computed using `SHazaM` at this step and plotted in the report. The `repertoires` subfolder contains the AIRR formatted files with the clonal assignments in a new column `clone_id` and mutation frequency in the column `mu_freq`. The `tables` subfolder contains the tabulated abundance and diversity computation as well as a table with the number of clones and their size. The `ggplots` subfolder contains the abundance and diversity plots as an `RData` object for loading and customization in R.
+   - Clonal inference is performed with `SCOPer`. Clonal inference results can be inspected in the html report in the folder 'clonal_analysis/clonal_assignment'
+   - The repertoire analysis report includes plots of clonal abundance, diversity, clonal overlap, and V gene usage. For BCR sequencing data, mutation frequency and isotype distribution are also calculated and visualized in the report. The `repertoires` subfolder contains AIRR-formatted files with clonal assignments in the `clone_id` column and mutation frequencies in the `mu_freq` column. All numerical data used to generate the plots are available as tables in the `tables` subfolder. The `ggplots` subfolder contains all plots saved as `RData` objects, allowing users to load and customize them in R.
    - If lineage trees were computed using `Dowser`, a folder under 'clonal_analysis/dowser_lineages' will be present. The trees can be inspected in the html report and saved as PDF. Additionally, an `RDS` object with the formatted trees can also be loaded in R for customizing the lineage tree plots with Dowser.
 
-6. Repertoire analysis
-   - Comparison of several repertoire characteristics, such as V gene usage, across subjects, time points or cell populations. All associated plots and tables are available under the folder `repertoire_comparison`. The plots are also included in the `Airrflow_report.html` file. This report is generated from an R markdown `Rmd` file. It is possible to customize this to meet the user's needs by editing the report and then providing the edited Rmd file with the `--report_rmd` parameter. Check the remaining [Report parameters](https://nf-co.re/airrflow/parameters/#report-options) for further customizing the report.
-
-7. Other reporting
+6. Other reporting
    Additional reports are also generated, including:
    - `MultiQC` report: summarizes QC metrics across all samples.
    - `Pipeline_info` report: various reports relevant to the running and execution of the pipeline.
