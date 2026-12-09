@@ -47,7 +47,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - [#508](https://github.com/nf-core/airrflow/issues/508) Restructured the final report.
 - [#508](https://github.com/nf-core/airrflow/issues/508) Added descriptions to the steps shown in the two 'Number of sequences' plots.
 - [#508](https://github.com/nf-core/airrflow/issues/508) Added the ability to restrict plots in the final report to samples selected in the metadata table.
-- [#524](https://github.com/nf-core/airrflow/issues/524) Simplify the contents in cellranger results folder. User can still have full contents if parameter "simple_cellranger_output" is set to be false.
+- [#524](https://github.com/nf-core/airrflow/issues/524) Simplify the contents in cellranger results folder. User can still have full contents if parameter `save_cellranger_full_output` is set to true.
 - [#491](https://github.com/nf-core/airrflow/issues/491) Add a parameter "save_intermediate_repertoires". By default it's true. If it is set to be false, AIRR format repertoire files will not be saved for intermediate steps.
 - [#535](https://github.com/nf-core/airrflow/pull/535) Update nf-core/airrflow tutorials
 
