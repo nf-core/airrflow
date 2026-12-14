@@ -524,7 +524,7 @@ This folder is only present when `--fetch_germlines` is set, for example `--fetc
 
 </details>
 
-The IgBLAST `.ndm` and `.aux` auxiliary files are regenerated from this germline reference and replace the ones shipped with IgBLAST. The rebuilt IgBLAST database directory is used by the annotation steps but is not published, so this folder still holds the reference as it was downloaded.
+The IgBLAST `.ndm` and `.aux` auxiliary files are regenerated from this germline reference and replace the ones shipped with IgBLAST. The published `igblast_base` is this rebuilt IgBLAST database, the same one the annotation steps used, so it can be reused with `--reference_fasta` and `--reference_igblast` in later runs.
 
 ## MultiQC
 

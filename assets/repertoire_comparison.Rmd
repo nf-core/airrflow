@@ -201,7 +201,10 @@ Reads per UMI plotted for each of the samples.
 # prepare reads per UMI table for plotting
 umi_ok <- TRUE
 tryCatch( {
-    tab_seq <- read.table("reads_per_UMI.csv", header=TRUE, sep=",")
+    # check.names=FALSE keeps sample IDs such as "Sample-1" or "1A" intact so they
+    # match the samplesheet; the unnamed reads-per-UMI column is then named X here.
+    tab_seq <- read.table("reads_per_UMI.csv", header=TRUE, sep=",", check.names=FALSE)
+    names(tab_seq)[1] <- "X"
 
     tab_seq[is.na(tab_seq)] <- 0
     umi_table <- tidyr::pivot_longer(tab_seq,
