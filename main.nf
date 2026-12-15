@@ -111,7 +111,6 @@ params {
     reassign: Boolean = true
     reference_igblast: String? = null
     reference_fasta: String? = null
-    fetch_germlines: String = 'none'
     skip_alignment_filter: Boolean = false
 
     // -----------------------

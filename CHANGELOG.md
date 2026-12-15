@@ -23,6 +23,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - [#533](https://github.com/nf-core/airrflow/pull/533) Reduced memory usage in the collapse_duplicates step of bulk data quality control.
 - [#533](https://github.com/nf-core/airrflow/pull/533) Updated single-cell tutorial.
 - [#533](https://github.com/nf-core/airrflow/pull/533) Fix a bug in airrflow report when subject_id is numeric.
+- [#537](https://github.com/nf-core/airrflow/pull/536) Fixed the sequencing depth plot losing the subject ID of samples whose IDs contain characters such as `-` or start with a digit.
+- [#537](https://github.com/nf-core/airrflow/pull/536) Fixed a pipeline failure when a UMI library generation method was set in `assembled` mode: reads per UMI are now only computed in `fastq` mode, and the report skips the sequencing depth plot when no reads per UMI tables are available.
+- [#537](https://github.com/nf-core/airrflow/pull/536) Fixed a pipeline failure in the TRUST4 reads per UMI step when a sample had no assembled reads.
+- [#537](https://github.com/nf-core/airrflow/pull/536) Fixed `versions.yml` being published to the `cellranger` results folder when `--save_cellranger_full_output` is set.
+- [#537](https://github.com/nf-core/airrflow/pull/536) The `igblast_base` saved under `germline_reference/` with `--fetch_germlines` is now the IgBLAST database with the regenerated `.ndm`/`.aux` files that was used for annotation, instead of the one built before they were regenerated.
 
 ### `Dependencies`
 

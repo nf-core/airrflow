@@ -68,21 +68,21 @@ workflow REPERTOIRE_ANALYSIS_REPORTING {
                         .map{ it -> it.getName().toString() }
                         .collectFile(name: 'all_logs_tabs.txt', newLine: true)
 
-    // if UMI protocol
-    if ((library_generation_method == 'specific_pcr_umi') || (library_generation_method == 'dt_5p_race_umi')) {
+    // if UMI protocol (presto UMI tables and TRUST4 reads only exist when assembling from raw reads)
+    if (mode == 'fastq' && (library_generation_method in ['specific_pcr_umi', 'dt_5p_race_umi'])) {
         GET_READS_PER_UMI(
             ch_presto_UMIreads,
             [],
             library_generation_method
         )
-        ch_reads_umi = GET_READS_PER_UMI.out.readUMI.collect()
-    } else if ((library_generation_method == 'trust4')&&(trust4_umi_read ? trust4_umi_read : [])) {
+        ch_reads_umi = GET_READS_PER_UMI.out.readUMI.collect().ifEmpty([])
+    } else if (mode == 'fastq' && library_generation_method == 'trust4' && trust4_umi_read) {
         GET_READS_PER_UMI(
             [],
             ch_fasta,
             library_generation_method
         )
-        ch_reads_umi = GET_READS_PER_UMI.out.readUMI.collect()
+        ch_reads_umi = GET_READS_PER_UMI.out.readUMI.collect().ifEmpty([])
     } else {
         ch_reads_umi = []
     }
