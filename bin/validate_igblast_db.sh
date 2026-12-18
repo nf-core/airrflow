@@ -217,12 +217,15 @@ fill_constant_regions() {
     for v_fasta in "$OUTPUT_DIR"/fasta/*_v.fasta; do
         [[ $(basename "$v_fasta") =~ ^(human|mouse)_(ig|tr)_v\.fasta$ ]] || continue
         species=${BASH_REMATCH[1]}; class=${BASH_REMATCH[2]}
+        # ref2igblast.sh writes empty files for species and classes the reference lacks.
+        [[ -s $v_fasta ]] || continue
         [[ -s $OUTPUT_DIR/fasta/${species}_${class}_c.fasta ]] && continue
         echo "WARNING: the reference has no ${class^^} constant regions for ${species}; using IMGT's, downloaded now." >&2
         for chain in $([[ $class == ig ]] && echo IGHC IGKC IGLC || echo TRAC TRBC TRGC TRDC); do
             query=14.1  # IMGT has no spliced mouse IGKC/IGLC
             [[ $species == mouse && ($chain == IGKC || $chain == IGLC) ]] && query=7.5
-            wget -qO- "https://www.imgt.org/genedb/GENElect?query=${query}+${chain}&species=$([[ $species == human ]] && echo Homo+sapiens || echo Mus)" |
+            # A failed download (e.g. offline) must reach the fail below, not stop the script here.
+            { wget -qO- "https://www.imgt.org/genedb/GENElect?query=${query}+${chain}&species=$([[ $species == human ]] && echo Homo+sapiens || echo Mus)" || true; } |
                 awk '/<pre>/{i++}/<\/pre>/{j++}{if(j==2){exit}}{if(i==2 && j==1 && $0!~"^<pre>"){print}}'
         done > "$OUTPUT_DIR/fasta/${species}_${class}_c.fasta"
         [[ -s $OUTPUT_DIR/fasta/${species}_${class}_c.fasta ]] || fail "Could not download IMGT constant regions for ${species} ${class^^}."
@@ -252,7 +255,11 @@ if [[ -n $INPUT_DIR ]]; then
 else
     # No IgBLAST cache given: build fasta/ and database/ from the reference.
     # internal_data/ and optional_file/ are added by MAKE_IGBLAST_AUX.
-    "${SCRIPT_DIR}/ref2igblast.sh" -i "$REFERENCE_FASTA_DIR" -o "$OUTPUT_DIR"
+    # An airrc-imgt reference mixes airrc_ and imgt_ files (e.g. airrc_ IGHC next to
+    # imgt_ IGKC/IGLC); only that database type reads both.
+    database_type=imgt
+    compgen -G "$REFERENCE_FASTA_DIR/*/*/airrc_*.fasta" > /dev/null && database_type=airrc-imgt
+    "${SCRIPT_DIR}/ref2igblast.sh" -i "$REFERENCE_FASTA_DIR" -o "$OUTPUT_DIR" -d "$database_type"
 fi
 fill_constant_regions
 clear_rebuildable_database_files "$OUTPUT_DIR/database"
