@@ -28,7 +28,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - [#537](https://github.com/nf-core/airrflow/pull/536) Fixed a pipeline failure in the TRUST4 reads per UMI step when a sample had no assembled reads.
 - [#537](https://github.com/nf-core/airrflow/pull/536) Fixed `versions.yml` being published to the `cellranger` results folder when `--save_cellranger_full_output` is set.
 - [#537](https://github.com/nf-core/airrflow/pull/536) The `igblast_base` saved under `germline_reference/` with `--fetch_germlines` is now the IgBLAST database with the regenerated `.ndm`/`.aux` files that was used for annotation, instead of the one built before they were regenerated.
-- [#538](https://github.com/nf-core/airrflow/pull/538) Building the IgBLAST database from `--reference_fasta` no longer downloads IMGT constant regions for species the reference does not have, and gives a clear error when the download fails. An `airrc-imgt` reference keeps its AIRR-C heavy-chain constant regions.
+- [#540](https://github.com/nf-core/airrflow/pull/540) Building the IgBLAST database from `--reference_fasta` no longer downloads IMGT constant regions for species the reference does not have, and gives a clear error when the download fails. An `airrc-imgt` reference keeps its AIRR-C heavy-chain constant regions.
 
 ### `Dependencies`
 
