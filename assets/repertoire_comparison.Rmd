@@ -159,7 +159,7 @@ A full description of the pipeline results can be found on the Output section of
 The table below shows the metadata provided in the input sample sheet for this run.
 
 ```{r sample_metadata, echo=FALSE, warning=FALSE}
-samplesheet <- read.table("./samplesheet.valid.tsv", header = TRUE, sep = "\t", check.names = FALSE)
+samplesheet <- read.table("./samplesheet.valid.tsv", header = TRUE, sep = "\t", quote = "", comment.char = "", check.names = FALSE, colClasses = c(sample_id = "character", subject_id = "character"))
 sample_col <<- which(names(samplesheet) == "sample_id") - 1
 DT::datatable(samplesheet, rownames = FALSE, elementId = "metadata-table",
               extensions = "Select", selection = "none",
@@ -191,7 +191,7 @@ subject_alpha_gradient <- function(df) {
   list(data = df, palette = palette, breaks = subject_samples$colour_label)
 }
 
-sample_subject_map <- read.table("./samplesheet.valid.tsv", header=TRUE, sep="\t")[c("sample_id","subject_id")]
+sample_subject_map <- read.table("./samplesheet.valid.tsv", header=TRUE, sep="\t", quote = "", comment.char = "", colClasses = c(sample_id = "character", subject_id = "character"))[c("sample_id","subject_id")]
 sample_subject_map <- unique(sample_subject_map)
 ```
 
@@ -277,7 +277,7 @@ Click the plot labels for a more detailed description.
 # prepare number of sequences table for plotting
 seq_numbers_ok <- TRUE
 tryCatch( {
-    tab_seqs <- read.table("./Table_sequences.tsv", header=TRUE, sep="\t", check.names = FALSE)
+    tab_seqs <- read.table("./Table_sequences.tsv", header=TRUE, sep="\t", check.names = FALSE, colClasses = c(sample_id = "character", subject_id = "character"))
     write.table(tab_seqs, file=paste0(seq_dir,"/Table_sequences_assembly.tsv"), sep="\t", quote=F, row.names=F)
 
     plot_table <- tidyr::pivot_longer(tab_seqs,
@@ -358,7 +358,7 @@ The full table can be found under [Table_sequences_assembled](repertoire_compari
 Click the plot labels for a more detailed description.
 
 ```{r seq_assembled, echo=FALSE, warning=FALSE, results='asis'}
-tab_seqs_assembled <- read.table("./Table_sequences_assembled.tsv", header=TRUE, sep="\t", check.names = FALSE)
+tab_seqs_assembled <- read.table("./Table_sequences_assembled.tsv", header=TRUE, sep="\t", check.names = FALSE, colClasses = c(sample_id = "character"))
 if(!"sample_id" %in% colnames(tab_seqs_assembled))
 {
     tab_seqs_assembled$sample_id <- NA_character_
@@ -367,7 +367,8 @@ ids <- sample_subject_map$sample_id[order(nchar(sample_subject_map$sample_id), d
 fill <- is.na(tab_seqs_assembled$sample_id)
 tab_seqs_assembled$sample_id[fill] <- vapply(tab_seqs_assembled$input[fill], function(x) {
   hit <- ids[startsWith(as.character(x), ids)]
-  if (length(hit) == 1) hit[1] else sub("_[^_]+$|\\.[^.]+$", "", as.character(x))
+  # Dealing with multiple hits. IDs are of type character and are sorted longest first, so prefer PBMC_10 over PBMC_1 and 100 over 10 or 1.
+  if (length(hit) >= 1) hit[1] else sub("_[^_]+$|\\.[^.]+$", "", as.character(x))
 }, character(1))
 
 tab_seqs_assembled <- dplyr::left_join(tab_seqs_assembled, sample_subject_map, by="sample_id")

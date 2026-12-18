@@ -415,7 +415,7 @@ df_final_table = df_final_table.sort_values(["Sample"], ascending=[1])
 
 
 # incorporating metadata
-metadata = pd.read_csv("metadata.tsv", sep="\t")
+metadata = pd.read_csv("metadata.tsv", sep="\t", dtype={"sample_id": str, "subject_id": str})
 metadata = metadata[metadata.columns.drop(list(metadata.filter(regex="filename")))].drop_duplicates()
 logs_metadata = metadata.merge(df_final_table, left_on="sample_id", right_on="Sample")
 logs_metadata = logs_metadata.drop(["Sample"], axis=1)
