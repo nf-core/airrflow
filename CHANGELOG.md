@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - [#537](https://github.com/nf-core/airrflow/pull/536) Fixed a pipeline failure in the TRUST4 reads per UMI step when a sample had no assembled reads.
 - [#537](https://github.com/nf-core/airrflow/pull/536) Fixed `versions.yml` being published to the `cellranger` results folder when `--save_cellranger_full_output` is set.
 - [#537](https://github.com/nf-core/airrflow/pull/536) The `igblast_base` saved under `germline_reference/` with `--fetch_germlines` is now the IgBLAST database with the regenerated `.ndm`/`.aux` files that was used for annotation, instead of the one built before they were regenerated.
+- [#540](https://github.com/nf-core/airrflow/pull/540) Building the IgBLAST database from `--reference_fasta` no longer downloads IMGT constant regions for species the reference does not have, and gives a clear error when the download fails. An `airrc-imgt` reference keeps its AIRR-C heavy-chain constant regions.
 
 ### `Dependencies`
 
@@ -45,6 +46,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### `Deprecations and changes`
 
 - [#516](https://github.com/nf-core/airrflow/pull/516) Germline references are fetched and built into IgBLAST databases with immvoke, which replaces `fetch_references.sh`, `fetch_igblastdb.sh` and `fetch_ogrdb_release_meta.py`. The fetched reference no longer includes spliced leader sequences.
+- [#516](https://github.com/nf-core/airrflow/pull/516) The V FASTAs of a `--reference_fasta` must be IMGT-gapped: the IgBLAST auxiliary files are now regenerated for every reference, and that step stops on ungapped V sequences.
 - [#473](https://github.com/nf-core/airrflow/issues/473) Changed to read and write repertoire files in gzip-compressed format.
 - [#504](https://github.com/nf-core/airrflow/pull/504) Changed the mutation frequency calculation region from the whole sequences to by default V region.
 - [#504](https://github.com/nf-core/airrflow/pull/504) Removed V gene usage plot from Airrflow_report.html. Added V gene usage and isotype distribution plots to repertoire analysis report.
