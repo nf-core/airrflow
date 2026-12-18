@@ -1,81 +1,86 @@
 {
     "-profile test_genotyping": {
         "content": [
-            48,
+            49,
             {
                 "ADD_META_TO_TAB": {
-                    "R": "4.5.3",
+                    "R": "4.6.2",
                     "dplyr": "1.2.1",
-                    "optparse": "1.8.2"
+                    "optparse": "1.9.1"
                 },
                 "AIRRFLOW_REPORT": {
-                    "R": "4.5.3",
-                    "alakazam": "1.4.3",
+                    "DT": "0.34.0",
+                    "R": "4.6.2",
+                    "alakazam": "1.6.0",
                     "dplyr": "1.2.1",
-                    "knitr": "1.51",
-                    "shazam": "1.3.2",
+                    "knitr": "1.52",
+                    "scales": "1.4.0",
+                    "shazam": "1.4.0",
                     "stringr": "1.6.0"
                 },
                 "BAYESIAN_GENOTYPE_INFERENCE": {
-                    "enchantr": "0.1.25",
-                    "tigger": "1.1.3"
+                    "enchantr": "0.1.26",
+                    "tigger": "1.2.0"
                 },
                 "CHANGEO_ASSIGNGENES": {
-                    "changeo": "1.3.4",
+                    "changeo": "1.3.5",
                     "igblastn": " 1.22.0"
                 },
                 "CHANGEO_CONVERTDB_FASTA_FROM_AIRR": {
-                    "changeo": "1.3.4",
+                    "changeo": "1.3.5",
                     "igblastn": " 1.22.0"
                 },
                 "CHANGEO_MAKEDB": {
-                    "changeo": "1.3.4",
+                    "changeo": "1.3.5",
                     "igblastn": " 1.22.0"
                 },
                 "CHANGEO_PARSEDB_SPLIT": {
-                    "changeo": "1.3.4"
+                    "changeo": "1.3.5"
                 },
                 "CLONAL_ASSIGNMENT": {
-                    "enchantr": "0.1.25",
-                    "scoper": "1.5.0"
+                    "enchantr": "0.1.26",
+                    "scoper": "1.7.0"
                 },
                 "CLONAL_ASSIGNMENT_GENOTYPING": {
-                    "enchantr": "0.1.25",
-                    "scoper": "1.5.0"
+                    "enchantr": "0.1.26",
+                    "scoper": "1.7.0"
                 },
                 "COLLAPSE_DUPLICATES": {
-                    "enchantr": "0.1.25"
+                    "enchantr": "0.1.26"
                 },
                 "FILTER_JUNCTION_MOD3": {
-                    "R": "4.5.3",
-                    "airr": "1.6.1",
-                    "alakazam": "1.4.3",
-                    "optparse": "1.8.2"
+                    "R": "4.6.2",
+                    "airr": "2.0.0",
+                    "alakazam": "1.6.0",
+                    "optparse": "1.9.1"
                 },
                 "FILTER_QUALITY": {
                     "DT": "0.34.0",
-                    "R": "4.5.3",
-                    "airr": "1.6.1",
-                    "alakazam": "1.4.3",
+                    "R": "4.6.2",
+                    "airr": "2.0.0",
+                    "alakazam": "1.6.0",
                     "dplyr": "1.2.1",
-                    "optparse": "1.8.2",
-                    "stringi": "1.8.7"
+                    "optparse": "1.9.1",
+                    "stringi": "1.8.9"
+                },
+                "MAKE_IGBLAST_AUX": {
+                    "receptor_utils": "0.0.67"
                 },
                 "NOVEL_ALLELE_INFERENCE": {
-                    "enchantr": "0.1.25",
-                    "tigger": "1.1.3"
+                    "enchantr": "0.1.26",
+                    "tigger": "1.2.0"
                 },
                 "REASSIGN_ALLELES_GENOTYPE": {
-                    "enchantr": "0.1.25"
+                    "enchantr": "0.1.26"
                 },
                 "REASSIGN_ALLELES_NOVEL": {
-                    "enchantr": "0.1.25"
+                    "enchantr": "0.1.26"
                 },
                 "REPERTOIRE_ANALYSIS": {
-                    "enchantr": "0.1.25"
+                    "enchantr": "0.1.26"
                 },
                 "REPORT_FILE_SIZE": {
-                    "enchantr": "0.1.25"
+                    "enchantr": "0.1.26"
                 },
                 "SAMPLESHEET_CHECK_ASSEMBLED": {
                     "pandas": "1.1.5",
@@ -91,10 +96,10 @@
                     "bash": "5.0.3"
                 },
                 "VALIDATE_INPUT": {
-                    "enchantr": "0.1.25"
+                    "enchantr": "0.1.26"
                 },
                 "Workflow": {
-                    "nf-core/airrflow": "v5.1.2"
+                    "nf-core/airrflow": "v5.2.0"
                 }
             },
             [
@@ -109,7 +114,7 @@
                 "clonal_analysis/clonal_assignment/subject_A_clone_report/params.RData",
                 "clonal_analysis/clonal_assignment/subject_A_clone_report/reference-keys.txt",
                 "clonal_analysis/clonal_assignment/subject_A_clone_report/repertoires",
-                "clonal_analysis/clonal_assignment/subject_A_clone_report/repertoires/subject_A__clone-pass.tsv",
+                "clonal_analysis/clonal_assignment/subject_A_clone_report/repertoires/subject_A__clone-pass.tsv.gz",
                 "clonal_analysis/clonal_assignment/subject_A_clone_report/search_index.json",
                 "clonal_analysis/clonal_assignment/subject_A_clone_report/subject_A_clone_command_log.txt",
                 "clonal_analysis/clonal_assignment/subject_B_clone_report",
@@ -120,7 +125,7 @@
                 "clonal_analysis/clonal_assignment/subject_B_clone_report/params.RData",
                 "clonal_analysis/clonal_assignment/subject_B_clone_report/reference-keys.txt",
                 "clonal_analysis/clonal_assignment/subject_B_clone_report/repertoires",
-                "clonal_analysis/clonal_assignment/subject_B_clone_report/repertoires/subject_B__clone-pass.tsv",
+                "clonal_analysis/clonal_assignment/subject_B_clone_report/repertoires/subject_B__clone-pass.tsv.gz",
                 "clonal_analysis/clonal_assignment/subject_B_clone_report/search_index.json",
                 "clonal_analysis/clonal_assignment/subject_B_clone_report/subject_B_clone_command_log.txt",
                 "clonal_analysis/repertoire_analysis",
@@ -135,17 +140,27 @@
                 "clonal_analysis/repertoire_analysis/repertoire_analysis_report/ggplots/abundanceSample.RData",
                 "clonal_analysis/repertoire_analysis/repertoire_analysis_report/ggplots/clone_size_cdf_plot.RData",
                 "clonal_analysis/repertoire_analysis/repertoire_analysis_report/ggplots/clone_size_plot.RData",
-                "clonal_analysis/repertoire_analysis/repertoire_analysis_report/ggplots/div_at_q.RData",
+                "clonal_analysis/repertoire_analysis/repertoire_analysis_report/ggplots/div-at-q.RData",
                 "clonal_analysis/repertoire_analysis/repertoire_analysis_report/ggplots/diversitySample.RData",
+                "clonal_analysis/repertoire_analysis/repertoire_analysis_report/ggplots/isotype_distribution_plot.RData",
                 "clonal_analysis/repertoire_analysis/repertoire_analysis_report/ggplots/mutation_frequency_sample.RData",
                 "clonal_analysis/repertoire_analysis/repertoire_analysis_report/ggplots/mutation_frequency_sample_locus.RData",
+                "clonal_analysis/repertoire_analysis/repertoire_analysis_report/ggplots/v-gene-family.RData",
+                "clonal_analysis/repertoire_analysis/repertoire_analysis_report/ggplots/v_family_clone_plot.RData",
+                "clonal_analysis/repertoire_analysis/repertoire_analysis_report/ggplots/v_gene_by_clone_plot_IGH.RData",
+                "clonal_analysis/repertoire_analysis/repertoire_analysis_report/ggplots/v_gene_plot_IGH.RData",
                 "clonal_analysis/repertoire_analysis/repertoire_analysis_report/index.html",
                 "clonal_analysis/repertoire_analysis/repertoire_analysis_report/params.RData",
                 "clonal_analysis/repertoire_analysis/repertoire_analysis_report/reference-keys.txt",
                 "clonal_analysis/repertoire_analysis/repertoire_analysis_report/repertoires",
-                "clonal_analysis/repertoire_analysis/repertoire_analysis_report/repertoires/All_samples__repertoire-pass.tsv",
+                "clonal_analysis/repertoire_analysis/repertoire_analysis_report/repertoires/All_samples__repertoire-pass.tsv.gz",
                 "clonal_analysis/repertoire_analysis/repertoire_analysis_report/search_index.json",
                 "clonal_analysis/repertoire_analysis/repertoire_analysis_report/tables",
+                "clonal_analysis/repertoire_analysis/repertoire_analysis_report/tables/Isotype_Distribution.tsv",
+                "clonal_analysis/repertoire_analysis/repertoire_analysis_report/tables/V_family_usage_byClone.tsv",
+                "clonal_analysis/repertoire_analysis/repertoire_analysis_report/tables/V_family_usage_bySequence.tsv",
+                "clonal_analysis/repertoire_analysis/repertoire_analysis_report/tables/V_usage_byClone.tsv",
+                "clonal_analysis/repertoire_analysis/repertoire_analysis_report/tables/V_usage_bySequence.tsv",
                 "clonal_analysis/repertoire_analysis/repertoire_analysis_report/tables/clonal_abundance.tsv",
                 "clonal_analysis/repertoire_analysis/repertoire_analysis_report/tables/clonal_diversity.tsv",
                 "clonal_analysis/repertoire_analysis/repertoire_analysis_report/tables/clonal_overlap.tsv",
@@ -206,7 +221,7 @@
                 "novel_alleles_and_genotyping/01-novel_allele_inference/subject_A/subject_A_reassign_alleles_report/params.RData",
                 "novel_alleles_and_genotyping/01-novel_allele_inference/subject_A/subject_A_reassign_alleles_report/reference-keys.txt",
                 "novel_alleles_and_genotyping/01-novel_allele_inference/subject_A/subject_A_reassign_alleles_report/repertoires",
-                "novel_alleles_and_genotyping/01-novel_allele_inference/subject_A/subject_A_reassign_alleles_report/repertoires/subject_A_allele-reassignment_reassign-pass.tsv",
+                "novel_alleles_and_genotyping/01-novel_allele_inference/subject_A/subject_A_reassign_alleles_report/repertoires/subject_A_allele-reassignment_reassign-pass.tsv.gz",
                 "novel_alleles_and_genotyping/01-novel_allele_inference/subject_A/subject_A_reassign_alleles_report/search_index.json",
                 "novel_alleles_and_genotyping/01-novel_allele_inference/subject_A/subject_A_reassign_alleles_report/subject_A_reassign_alleles_command_log.txt",
                 "novel_alleles_and_genotyping/01-novel_allele_inference/subject_B",
@@ -252,7 +267,7 @@
                 "novel_alleles_and_genotyping/01-novel_allele_inference/subject_B/subject_B_reassign_alleles_report/params.RData",
                 "novel_alleles_and_genotyping/01-novel_allele_inference/subject_B/subject_B_reassign_alleles_report/reference-keys.txt",
                 "novel_alleles_and_genotyping/01-novel_allele_inference/subject_B/subject_B_reassign_alleles_report/repertoires",
-                "novel_alleles_and_genotyping/01-novel_allele_inference/subject_B/subject_B_reassign_alleles_report/repertoires/subject_B_allele-reassignment_reassign-pass.tsv",
+                "novel_alleles_and_genotyping/01-novel_allele_inference/subject_B/subject_B_reassign_alleles_report/repertoires/subject_B_allele-reassignment_reassign-pass.tsv.gz",
                 "novel_alleles_and_genotyping/01-novel_allele_inference/subject_B/subject_B_reassign_alleles_report/search_index.json",
                 "novel_alleles_and_genotyping/01-novel_allele_inference/subject_B/subject_B_reassign_alleles_report/subject_B_reassign_alleles_command_log.txt",
                 "novel_alleles_and_genotyping/02-genotype_inference",
@@ -304,7 +319,7 @@
                 "novel_alleles_and_genotyping/02-genotype_inference/subject_A/subject_A_reassign_alleles_report/params.RData",
                 "novel_alleles_and_genotyping/02-genotype_inference/subject_A/subject_A_reassign_alleles_report/reference-keys.txt",
                 "novel_alleles_and_genotyping/02-genotype_inference/subject_A/subject_A_reassign_alleles_report/repertoires",
-                "novel_alleles_and_genotyping/02-genotype_inference/subject_A/subject_A_reassign_alleles_report/repertoires/subject_A_allele-reassignment_reassign-pass.tsv",
+                "novel_alleles_and_genotyping/02-genotype_inference/subject_A/subject_A_reassign_alleles_report/repertoires/subject_A_allele-reassignment_reassign-pass.tsv.gz",
                 "novel_alleles_and_genotyping/02-genotype_inference/subject_A/subject_A_reassign_alleles_report/search_index.json",
                 "novel_alleles_and_genotyping/02-genotype_inference/subject_A/subject_A_reassign_alleles_report/subject_A_reassign_alleles_command_log.txt",
                 "novel_alleles_and_genotyping/02-genotype_inference/subject_B",
@@ -355,7 +370,7 @@
                 "novel_alleles_and_genotyping/02-genotype_inference/subject_B/subject_B_reassign_alleles_report/params.RData",
                 "novel_alleles_and_genotyping/02-genotype_inference/subject_B/subject_B_reassign_alleles_report/reference-keys.txt",
                 "novel_alleles_and_genotyping/02-genotype_inference/subject_B/subject_B_reassign_alleles_report/repertoires",
-                "novel_alleles_and_genotyping/02-genotype_inference/subject_B/subject_B_reassign_alleles_report/repertoires/subject_B_allele-reassignment_reassign-pass.tsv",
+                "novel_alleles_and_genotyping/02-genotype_inference/subject_B/subject_B_reassign_alleles_report/repertoires/subject_B_allele-reassignment_reassign-pass.tsv.gz",
                 "novel_alleles_and_genotyping/02-genotype_inference/subject_B/subject_B_reassign_alleles_report/search_index.json",
                 "novel_alleles_and_genotyping/02-genotype_inference/subject_B/subject_B_reassign_alleles_report/subject_B_reassign_alleles_command_log.txt",
                 "pipeline_info",
@@ -373,7 +388,7 @@
                 "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_A_collapse_report/params.RData",
                 "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_A_collapse_report/reference-keys.txt",
                 "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_A_collapse_report/repertoires",
-                "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_A_collapse_report/repertoires/sample_A_sample_A_collapse-pass.tsv",
+                "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_A_collapse_report/repertoires/sample_A_sample_A_collapse-pass.tsv.gz",
                 "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_A_collapse_report/search_index.json",
                 "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_B_collapse_command_log.txt",
                 "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_B_collapse_report",
@@ -384,7 +399,7 @@
                 "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_B_collapse_report/params.RData",
                 "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_B_collapse_report/reference-keys.txt",
                 "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_B_collapse_report/repertoires",
-                "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_B_collapse_report/repertoires/sample_B_sample_B_collapse-pass.tsv",
+                "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_B_collapse_report/repertoires/sample_B_sample_B_collapse-pass.tsv.gz",
                 "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_B_collapse_report/search_index.json",
                 "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_C_collapse_command_log.txt",
                 "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_C_collapse_report",
@@ -395,18 +410,11 @@
                 "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_C_collapse_report/params.RData",
                 "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_C_collapse_report/reference-keys.txt",
                 "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_C_collapse_report/repertoires",
-                "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_C_collapse_report/repertoires/sample_C_sample_C_collapse-pass.tsv",
+                "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_C_collapse_report/repertoires/sample_C_sample_C_collapse-pass.tsv.gz",
                 "qc-filtering/bulk-qc-filtering/04-collapse-duplicates/sample_C_collapse_report/search_index.json",
                 "repertoire_comparison",
                 "repertoire_comparison/Sequence_numbers_summary",
                 "repertoire_comparison/Sequence_numbers_summary/Table_sequences_assembled.tsv",
-                "repertoire_comparison/V_family",
-                "repertoire_comparison/V_family/V_Family_distribution_patient.pdf",
-                "repertoire_comparison/V_family/V_Family_distribution_patient.png",
-                "repertoire_comparison/V_family/V_family_distribution_data.tsv",
-                "repertoire_comparison/V_family/V_gene_distribution_by_sequence_data.tsv",
-                "repertoire_comparison/V_family/V_gene_distribution_by_sequence_patient.pdf",
-                "repertoire_comparison/V_family/V_gene_distribution_by_sequence_patient.png",
                 "report_file_size",
                 "report_file_size/file_size_report",
                 "report_file_size/file_size_report/assets",
@@ -442,57 +450,57 @@
                 "vdj_annotation/01-assign-genes/sample_C/sample_C_sequences.fasta",
                 "vdj_annotation/02-make-db",
                 "vdj_annotation/02-make-db/sample_A",
-                "vdj_annotation/02-make-db/sample_A/sample_A_db-pass.tsv",
+                "vdj_annotation/02-make-db/sample_A/sample_A_db-pass.tsv.gz",
                 "vdj_annotation/02-make-db/sample_A/sample_A_makedb_command_log.txt",
                 "vdj_annotation/02-make-db/sample_B",
-                "vdj_annotation/02-make-db/sample_B/sample_B_db-pass.tsv",
+                "vdj_annotation/02-make-db/sample_B/sample_B_db-pass.tsv.gz",
                 "vdj_annotation/02-make-db/sample_B/sample_B_makedb_command_log.txt",
                 "vdj_annotation/02-make-db/sample_C",
-                "vdj_annotation/02-make-db/sample_C/sample_C_db-pass.tsv",
+                "vdj_annotation/02-make-db/sample_C/sample_C_db-pass.tsv.gz",
                 "vdj_annotation/02-make-db/sample_C/sample_C_makedb_command_log.txt",
                 "vdj_annotation/03-quality-filter",
                 "vdj_annotation/03-quality-filter/sample_A",
                 "vdj_annotation/03-quality-filter/sample_A/sample_A_fq_command_log.txt",
-                "vdj_annotation/03-quality-filter/sample_A/sample_A_quality-pass.tsv",
+                "vdj_annotation/03-quality-filter/sample_A/sample_A_quality-pass.tsv.gz",
                 "vdj_annotation/03-quality-filter/sample_B",
                 "vdj_annotation/03-quality-filter/sample_B/sample_B_fq_command_log.txt",
-                "vdj_annotation/03-quality-filter/sample_B/sample_B_quality-pass.tsv",
+                "vdj_annotation/03-quality-filter/sample_B/sample_B_quality-pass.tsv.gz",
                 "vdj_annotation/03-quality-filter/sample_C",
                 "vdj_annotation/03-quality-filter/sample_C/sample_C_fq_command_log.txt",
-                "vdj_annotation/03-quality-filter/sample_C/sample_C_quality-pass.tsv",
+                "vdj_annotation/03-quality-filter/sample_C/sample_C_quality-pass.tsv.gz",
                 "vdj_annotation/04-select-productive",
                 "vdj_annotation/04-select-productive/sample_A",
-                "vdj_annotation/04-select-productive/sample_A/sample_A_productive-F.tsv",
-                "vdj_annotation/04-select-productive/sample_A/sample_A_productive-T.tsv",
+                "vdj_annotation/04-select-productive/sample_A/sample_A_productive-F.tsv.gz",
+                "vdj_annotation/04-select-productive/sample_A/sample_A_productive-T.tsv.gz",
                 "vdj_annotation/04-select-productive/sample_A/sample_A_split_command_log.txt",
                 "vdj_annotation/04-select-productive/sample_B",
-                "vdj_annotation/04-select-productive/sample_B/sample_B_productive-F.tsv",
-                "vdj_annotation/04-select-productive/sample_B/sample_B_productive-T.tsv",
+                "vdj_annotation/04-select-productive/sample_B/sample_B_productive-F.tsv.gz",
+                "vdj_annotation/04-select-productive/sample_B/sample_B_productive-T.tsv.gz",
                 "vdj_annotation/04-select-productive/sample_B/sample_B_split_command_log.txt",
                 "vdj_annotation/04-select-productive/sample_C",
-                "vdj_annotation/04-select-productive/sample_C/sample_C_productive-F.tsv",
-                "vdj_annotation/04-select-productive/sample_C/sample_C_productive-T.tsv",
+                "vdj_annotation/04-select-productive/sample_C/sample_C_productive-F.tsv.gz",
+                "vdj_annotation/04-select-productive/sample_C/sample_C_productive-T.tsv.gz",
                 "vdj_annotation/04-select-productive/sample_C/sample_C_split_command_log.txt",
                 "vdj_annotation/05-select-junction-mod3",
                 "vdj_annotation/05-select-junction-mod3/sample_A",
                 "vdj_annotation/05-select-junction-mod3/sample_A/sample_A_jmod3_command_log.txt",
-                "vdj_annotation/05-select-junction-mod3/sample_A/sample_A_junction-pass.tsv",
+                "vdj_annotation/05-select-junction-mod3/sample_A/sample_A_junction-pass.tsv.gz",
                 "vdj_annotation/05-select-junction-mod3/sample_B",
                 "vdj_annotation/05-select-junction-mod3/sample_B/sample_B_jmod3_command_log.txt",
-                "vdj_annotation/05-select-junction-mod3/sample_B/sample_B_junction-pass.tsv",
+                "vdj_annotation/05-select-junction-mod3/sample_B/sample_B_junction-pass.tsv.gz",
                 "vdj_annotation/05-select-junction-mod3/sample_C",
                 "vdj_annotation/05-select-junction-mod3/sample_C/sample_C_jmod3_command_log.txt",
-                "vdj_annotation/05-select-junction-mod3/sample_C/sample_C_junction-pass.tsv",
+                "vdj_annotation/05-select-junction-mod3/sample_C/sample_C_junction-pass.tsv.gz",
                 "vdj_annotation/06-annotate-metadata",
                 "vdj_annotation/06-annotate-metadata/sample_A",
                 "vdj_annotation/06-annotate-metadata/sample_A/sample_A_add-meta_command_log.txt",
-                "vdj_annotation/06-annotate-metadata/sample_A/sample_A_meta-pass.tsv",
+                "vdj_annotation/06-annotate-metadata/sample_A/sample_A_meta-pass.tsv.gz",
                 "vdj_annotation/06-annotate-metadata/sample_B",
                 "vdj_annotation/06-annotate-metadata/sample_B/sample_B_add-meta_command_log.txt",
-                "vdj_annotation/06-annotate-metadata/sample_B/sample_B_meta-pass.tsv",
+                "vdj_annotation/06-annotate-metadata/sample_B/sample_B_meta-pass.tsv.gz",
                 "vdj_annotation/06-annotate-metadata/sample_C",
                 "vdj_annotation/06-annotate-metadata/sample_C/sample_C_add-meta_command_log.txt",
-                "vdj_annotation/06-annotate-metadata/sample_C/sample_C_meta-pass.tsv",
+                "vdj_annotation/06-annotate-metadata/sample_C/sample_C_meta-pass.tsv.gz",
                 "vdj_annotation/convert-db",
                 "vdj_annotation/convert-db/sample_A",
                 "vdj_annotation/convert-db/sample_A/sample_A_convertdb_command_log.txt",
@@ -506,50 +514,48 @@
             ],
             [
                 "style.css:md5,d0833d790556369103776a429102fedf",
-                "subject_A_clone_command_log.txt:md5,5941e649b24afd2b54cd200072a3187c",
+                "subject_A_clone_command_log.txt:md5,0c15c31b7894d1c378712cbc9217ea8f",
                 "style.css:md5,d0833d790556369103776a429102fedf",
-                "subject_B_clone_command_log.txt:md5,30ed45bd5de441fd680a3c7dabefbd1e",
-                "all_reps_clone_command_log.txt:md5,bbe7be6822e97440dfe57b1f310a806b",
+                "subject_B_clone_command_log.txt:md5,64f267dd2e51819aaa59d3c95b0996c6",
+                "all_reps_clone_command_log.txt:md5,68af746ebbb657a29da384d54d9e7df9",
                 "style.css:md5,d0833d790556369103776a429102fedf",
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f",
                 "style.css:md5,d0833d790556369103776a429102fedf",
-                "subject_A_novel_allele_inference_command_log.txt:md5,3d18584fb4b8329b797b00f89fc8c3b5",
-                "tigger-novel_novel_allele_evidence.rda:md5,4ddadc5281094fa0bbd521a3447112bc",
+                "subject_A_novel_allele_inference_command_log.txt:md5,3663fd69136c4bacefa68ad2f13e1e04",
                 "style.css:md5,d0833d790556369103776a429102fedf",
-                "subject_A_reassign_alleles_command_log.txt:md5,ea311a42d150046778415ce2378f9aae",
+                "subject_A_reassign_alleles_command_log.txt:md5,49b25fb14ae5d2eff95decc5c328c97f",
                 "style.css:md5,d0833d790556369103776a429102fedf",
-                "subject_B_novel_allele_inference_command_log.txt:md5,5bffdbfd020d3a1383dd92e90cbcbb29",
-                "tigger-novel_novel_allele_evidence.rda:md5,eba6fbbd0918a328b43a56579d0411c9",
+                "subject_B_novel_allele_inference_command_log.txt:md5,ab887a2412b37504bad0034725b28222",
                 "style.css:md5,d0833d790556369103776a429102fedf",
-                "subject_B_reassign_alleles_command_log.txt:md5,3b7d62a07f364b44683c321a74d8909a",
+                "subject_B_reassign_alleles_command_log.txt:md5,6b704a7431b7a23ccee2b22d57f1ac8b",
                 "style.css:md5,d0833d790556369103776a429102fedf",
-                "subject_A_bayesian_genotype_inference_command_log.txt:md5,5e1bc42878f5733f84ceb4a9dd6a1864",
+                "subject_A_bayesian_genotype_inference_command_log.txt:md5,185b9544fca9c334fdf404a6a838ec6b",
                 "style.css:md5,d0833d790556369103776a429102fedf",
-                "subject_A_reassign_alleles_command_log.txt:md5,ea311a42d150046778415ce2378f9aae",
+                "subject_A_reassign_alleles_command_log.txt:md5,49b25fb14ae5d2eff95decc5c328c97f",
                 "style.css:md5,d0833d790556369103776a429102fedf",
-                "subject_B_bayesian_genotype_inference_command_log.txt:md5,98e6ff4a923f03db8730765064b29d01",
+                "subject_B_bayesian_genotype_inference_command_log.txt:md5,e15dd8c5f530934e1743ad8ddcefc923",
                 "style.css:md5,d0833d790556369103776a429102fedf",
-                "subject_B_reassign_alleles_command_log.txt:md5,3b7d62a07f364b44683c321a74d8909a",
-                "sample_A_collapse_command_log.txt:md5,93f994bc3f0873d1fae9628d22e239e6",
+                "subject_B_reassign_alleles_command_log.txt:md5,6b704a7431b7a23ccee2b22d57f1ac8b",
+                "sample_A_collapse_command_log.txt:md5,024e4a4140d63c433a2c34a6d51556d0",
                 "style.css:md5,d0833d790556369103776a429102fedf",
-                "sample_B_collapse_command_log.txt:md5,b9ec44a26356378852c56a0877cd4fae",
+                "sample_B_collapse_command_log.txt:md5,8b4819e93700ad7eb2ef76c48318eb91",
                 "style.css:md5,d0833d790556369103776a429102fedf",
-                "sample_C_collapse_command_log.txt:md5,ce304d2006be6c5db7eaf82f89122128",
+                "sample_C_collapse_command_log.txt:md5,8a8af8ed3d2210a7c48f47d2f85c9bb6",
                 "style.css:md5,d0833d790556369103776a429102fedf",
                 "style.css:md5,d0833d790556369103776a429102fedf",
-                "sample_A_fq_command_log.txt:md5,e4ae9b80415ad43ace45446f5beac40a",
-                "sample_B_fq_command_log.txt:md5,c434e069e4393136c9cb7e585c1aacb4",
-                "sample_C_fq_command_log.txt:md5,d6b438bf1a6c516f6d385a37b2a389ad",
-                "sample_A_jmod3_command_log.txt:md5,2d8a2b9df9e80c47b72ffacfbb5059ec",
-                "sample_B_jmod3_command_log.txt:md5,1ca5c74b870b758cf41e720eed4be75f",
-                "sample_C_jmod3_command_log.txt:md5,518af3f5a23fa7259f1bfe1349c685f2",
-                "sample_A_add-meta_command_log.txt:md5,5e35bae46535068c0d773ee01a536b65",
-                "sample_B_add-meta_command_log.txt:md5,5ac8fcd6fac3bb4901d9ca3c3991fdf7",
-                "sample_C_add-meta_command_log.txt:md5,fab8a6e0ae5a517b47325df5161e8e55"
+                "sample_A_fq_command_log.txt:md5,9f21410dfd866c973ba9b9a90f7fde25",
+                "sample_B_fq_command_log.txt:md5,e750c2f496b222f7777c9d473cc9f03f",
+                "sample_C_fq_command_log.txt:md5,f129759b0433a886bad8594c438884bd",
+                "sample_A_jmod3_command_log.txt:md5,5b08ba0cc7760587d8874f7aad29e44e",
+                "sample_B_jmod3_command_log.txt:md5,4aa2baa10412491ef4dcb28b6f512129",
+                "sample_C_jmod3_command_log.txt:md5,98d5e7c7ac141ed0302eb4590b4e5eeb",
+                "sample_A_add-meta_command_log.txt:md5,2ebcf6f7d51644174e0554483af5d75d",
+                "sample_B_add-meta_command_log.txt:md5,c6ecc7b9bdcf41a7f99f95774cd63ba2",
+                "sample_C_add-meta_command_log.txt:md5,1c2e0232fa42cef5295eddfd44f796b6"
             ],
-            "Table_sequences_assembled.tsv:md5,51968bd468a92b89c478e8f30c7b56c9"
+            "Table_sequences_assembled.tsv:md5,c07ea071c06b4dade012a50720d8c849"
         ],
-        "timestamp": "2026-10-07T16:52:39.717812991",
+        "timestamp": "2026-12-07T11:44:28.959946525",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.4"
